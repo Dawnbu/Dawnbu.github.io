@@ -2,21 +2,31 @@
 layout: default
 ---
 <article class="reading wrap">
-  {% if page.section == 'projects' %}
-  <a class="back" href="/#projects">← 所有作品</a>
+  <div class="reading-nav">
+    {% if page.section == 'projects' %}
+    <a class="back" href="/#projects">← 所有作品</a>
+    {% else %}
+    <a class="back" href="/#notes">← 所有文章</a>
+    {% endif %}
+    {% if page.repo %}
+    <a class="repo" href="{{ page.repo }}" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    {% endif %}
+  </div>
   <h1>{{ page.title | escape }}</h1>
+  {% if page.section == 'projects' %}
   <p class="subtitle">{{ page.subtitle }}</p>
   <img class="cover" src="{{ page.image }}" alt="" width="1200" height="400">
   {% else %}
-  <a class="back" href="/#notes">← 所有文章</a>
-  <h1>{{ page.title | escape }}</h1>
   <div class="byline">
     <span class="kind">{{ page.kind | escape }}</span>
     Dawnbu · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>
   </div>
   {% endif %}
   <div class="prose">{{ content }}</div>
-  {% if page.repo %}
-  <a class="repo" href="{{ page.repo }}" target="_blank" rel="noopener">在 GitHub 查看 {{ page.title }} 仓库 ↗</a>
+  {% if page.related %}
+  <a class="related" href="{{ page.related.url }}">
+    <span><small>{{ page.related.label }}</small><strong>{{ page.related.title | escape }}</strong></span>
+    <span aria-hidden="true">→</span>
+  </a>
   {% endif %}
 </article>

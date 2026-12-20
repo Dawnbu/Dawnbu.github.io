@@ -5,6 +5,10 @@ description: Windows 上的 Markdown 阅读器。打开就能看排好版的文�
 image: /assets/notebook.webp
 repo: https://github.com/Dawnbu/LeafNote
 position: 2
+related:
+  url: /blog/leafnote/
+  label: 产品介绍
+  title: 我做了一款 Markdown 阅读器，叫 LeafNote
 ---
 
 LeafNote 可以同时打开几个文件夹，也能单独打开一份 `.md` 文件。文档保存在原来的位置，阅读和编辑都可以离线完成。
@@ -23,4 +27,4 @@ LeafNote 可以同时打开几个文件夹，也能单独打开一份 `.md` 文�
 
 ## 下载
 
-[下载 Windows x64 版](https://github.com/Dawnbu/LeafNote/releases/latest) · [查看界面和使用介绍](/blog/leafnote/)
+[下载 Windows x64 版](https://github.com/Dawnbu/LeafNote/releases/latest)
