@@ -1,0 +1,22 @@
+timezone: Asia/Shanghai
+permalink: /blog/:title/
+collections:
+  works:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: reading
+      section: notes
+      kind: 随笔
+  - scope:
+      path: ""
+      type: works
+    values:
+      layout: reading
+      section: projects
+exclude:
+  - README.md

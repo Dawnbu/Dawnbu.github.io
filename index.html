@@ -1,104 +1,61 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dawnbu · AI 应用开发者</title>
-  <meta name="description" content="我是 Dawnbu，一名 AI 应用开发者。这里记录了 AI 选购助手 PickBuddy、本地 Markdown 阅读器 LeafNote 和开发中的思考。">
-  <link rel="icon" href="assets/cat.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
-</head>
-<body id="home">
-  <header>
-    <div class="wrap topbar">
-      <a class="brand" href="#home"><img src="assets/cat.svg" width="36" height="33" alt="">Dawnbu</a>
-      <nav aria-label="主导航">
-        <a href="#home" aria-current="location">首页</a>
-        <a href="#projects">项目</a>
-        <a href="#notes">笔记</a>
-        <a href="#about">关于我</a>
-      </nav>
-      <button id="theme" type="button" aria-label="深色模式" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 12.7A9 9 0 0 1 11.3 3 9 9 0 1 0 21 12.7Z"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
+---
+layout: default
+title: 作品与博客
+description: Dawnbu 的个人网站。分享自己做的小工具，写开发日志和学习笔记，聊聊那些藏在功能背后的细节。
+section: home
+---
+<div class="hero">
+  <div class="wrap">
+    <h1 lang="en">Hi, I'm Dawnbu <span aria-hidden="true">👋</span></h1>
+    <p>写点代码，做点自己想用的小东西。<br>这里放我的作品，也记下折腾它们的过程。</p>
+    <div class="actions">
+      <a href="#projects">看看作品<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      <a href="#notes">读读博客<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
-  </header>
+  </div>
+</div>
 
-  <main>
-    <div class="hero">
-      <div class="wrap">
-        <h1 lang="en">Hi, I'm Dawnbu <span aria-hidden="true">👋</span></h1>
-        <p>一名 AI 应用开发者，专注于 Agent 和 RAG。<br>我做过 AI 选购助手，也写过桌面阅读器。</p>
-        <div class="actions">
-          <a href="#projects">查看项目<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-          <a href="https://github.com/Dawnbu" target="_blank" rel="noopener">
-            <svg class="github" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.73.54 1.49v2.32c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>
-            GitHub
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-          </a>
+<div class="wrap">
+  <section id="projects">
+    <h2>
+      <svg viewBox="0 0 24 22" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#30293b" d="M1 2h9v1h2v2h9v1h1v4h2v4h-1v4h-1v2H1v-1H0V3h1z"/>
+        <path fill="#ec9727" d="M2 4h7v1h2v2h9v3H4v3H2z"/>
+        <path fill="#fff0a1" d="M5 8h13v2H5z"/>
+        <path fill="#ffcf46" d="M5 12h17v2h-1v4H3v-3h2z"/>
+      </svg>
+      我的作品
+    </h2>
+    <div class="cards">
+      {% assign works = site.works | sort: 'position' %}
+      {% for work in works %}
+      <a class="card" href="{{ work.url }}">
+        <img src="{{ work.image }}" alt="" width="1200" height="400">
+        <div class="caption">
+          <h3>{{ work.title }} <span aria-hidden="true">→</span></h3>
+          <p>{{ work.description }}</p>
         </div>
-      </div>
+      </a>
+      {% endfor %}
     </div>
+  </section>
 
-    <div class="wrap">
-      <section id="projects">
-        <h2>
-          <svg viewBox="0 0 24 22" aria-hidden="true" shape-rendering="crispEdges">
-            <path fill="#30293b" d="M1 2h9v1h2v2h9v1h1v4h2v4h-1v4h-1v2H1v-1H0V3h1z"/>
-            <path fill="#ec9727" d="M2 4h7v1h2v2h9v3H4v3H2z"/>
-            <path fill="#fff0a1" d="M5 8h13v2H5z"/>
-            <path fill="#ffcf46" d="M5 12h17v2h-1v4H3v-3h2z"/>
-          </svg>
-          精选项目
-        </h2>
-        <div class="cards">
-          <article>
-            <img src="assets/robot.webp" alt="" width="1200" height="400">
-            <div class="caption">
-              <h3><a href="https://github.com/Dawnbu/PIckBuddy" target="_blank" rel="noopener">PickBuddy <span>↗</span></a></h3>
-              <p>一款 AI 选购助手。告诉它你的预算和用途，多个 Agent 会分头查报价、看测评，再核对商品型号，解释哪些差异值得多花钱，哪些信息还无法确认。</p>
-              <ul><li>Python</li><li>FastAPI</li><li>Multi-Agent</li></ul>
-            </div>
-          </article>
-          <article>
-            <img src="assets/notebook.webp" alt="" width="1200" height="400">
-            <div class="caption">
-              <h3><a href="https://github.com/Dawnbu/LeafNote" target="_blank" rel="noopener">LeafNote <span>↗</span></a></h3>
-              <p>一款本地 Markdown 桌面阅读器。在同一个窗口浏览多个项目的文档，用大纲定位章节，读到哪里就能从哪里开始编辑。文件保存在本地，离线也能用。</p>
-              <ul><li>Tauri</li><li>React</li><li>TypeScript</li><li>Rust</li></ul>
-            </div>
-          </article>
-        </div>
-      </section>
+  <section id="notes">
+    <h2><span aria-hidden="true">📝</span>博客</h2>
+    {% for post in site.posts %}
+    <a class="post-link" href="{{ post.url }}">
+      <span class="kind">{{ post.kind | escape }}</span>
+      <strong>{{ post.title | escape }}</strong>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <span aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+  </section>
 
-      <section id="notes">
-        <h2><span aria-hidden="true">📝</span>开发笔记</h2>
-        <details>
-          <summary>PickBuddy 找到了资料，为什么还会漏答？</summary>
-          <p>选购时，一句话里常常藏着两个问题。比如“这款耳机跑步容易掉吗，下雨天能戴吗？”如果模型只回答了防水能力，即使引用完全正确，也漏掉了佩戴体验。</p>
-          <p>在 PickBuddy 的一次模拟知识库评测中，72 道可回答的问题里，有 65 道的前五条检索结果包含了全部所需证据。自动评审认为其中 53 道回答覆盖了全部要点。剩下的 12 道里也有评审误判，值得逐题回看。</p>
-          <p>所以我会把“资料找全了吗”和“每个问题都答了吗”分开检查。这组数据只衡量模拟语料上的问答表现。<a href="https://github.com/Dawnbu/PIckBuddy/blob/main/docs/records/evaluations/gold80-final.md" target="_blank" rel="noopener">查看评测记录 ↗</a></p>
-        </details>
-        <details>
-          <summary>LeafNote 切换到编辑时，光标放哪儿？</summary>
-          <p>读到长文中间发现一个错字，点下编辑，最扫兴的事就是又要从头找一遍。尤其是 Markdown 文档，标题、代码块和图表在阅读和编辑时占的高度都可能不同，记住滚动距离也未必能找回那一行。</p>
-          <p>LeafNote 用两个动作来判断位置。如果你刚点过正文，就尽量把光标放在点击处。如果直接点了编辑，就定位到当前可见的段落。<a href="https://github.com/Dawnbu/LeafNote/releases/tag/v0.1.2" target="_blank" rel="noopener">查看版本说明 ↗</a></p>
-        </details>
-      </section>
-
-      <section id="about">
-        <h2><img src="assets/cat.svg" width="30" height="28" alt="">关于我</h2>
-        <p>我是 Dawnbu，平时用 Python 做 AI 应用，也用 TypeScript 和 Rust 开发桌面工具。</p>
-        <p>我喜欢从日常的小麻烦开始写代码。选电脑时，能不能少翻几个测评页面？读技术文档时，能不能点到哪儿就改到哪儿？PickBuddy 和 LeafNote 就是我对这两个问题的尝试。</p>
-      </section>
-    </div>
-  </main>
-
-  <footer class="wrap">
-    <span>© Dawnbu</span>
-    <a href="#home">回到顶部 ↑</a>
-  </footer>
-</body>
-</html>
+  <section id="about">
+    <h2><img src="/assets/cat.svg" width="30" height="28" alt="">关于我</h2>
+    <p>你好呀，我是 Dawnbu。我喜欢琢磨软件里那些很小的细节。比如，读到一半想改个错字，点一下编辑，光标该落在哪儿？这个问题够我折腾好一阵子，也够写成<a href="/blog/leafnote-cursor/">一篇日志</a>。</p>
+    <p>我给自己留了这个小站，方便以后回来翻翻。做出了能用的小东西，就放到作品里。刚弄懂一个概念，或者绕了个弯才修好一个 bug，就趁还记得，写下来。</p>
+    <p>如果你也刚好在琢磨同一个问题，欢迎顺着这些笔记往下读。</p>
+  </section>
+</div>

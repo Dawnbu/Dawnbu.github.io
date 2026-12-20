@@ -14,6 +14,11 @@ theme.addEventListener('click', () => {
 
 const links = [...document.querySelectorAll('nav a')];
 function markSection() {
+  const section = document.body.dataset.section;
+  if (section !== 'home') {
+    links.find(link => link.hash === '#' + section)?.setAttribute('aria-current', 'location');
+    return;
+  }
   const top = link => document.querySelector(link.hash).getBoundingClientRect().top;
   let active = links.findLast(link => top(link) <= 100);
   if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {

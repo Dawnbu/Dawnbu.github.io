@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · Dawnbu</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="https://dawnbu.github.io{{ page.url }}">
+  <link rel="icon" href="/assets/cat.svg">
+  <link rel="stylesheet" href="/style.css?v=2">
+  <script defer src="/site.js?v=2"></script>
+</head>
+<body id="home" data-section="{{ page.section }}">
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/#home"><img src="/assets/cat.svg" width="36" height="33" alt="">Dawnbu</a>
+      <nav aria-label="主导航">
+        <a href="/#home">首页</a>
+        <a href="/#projects">作品</a>
+        <a href="/#notes">博客</a>
+        <a href="/#about">关于我</a>
+      </nav>
+      <button id="theme" type="button" aria-label="深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 12.7A9 9 0 0 1 11.3 3 9 9 0 1 0 21 12.7Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="wrap">
+    <span>© Dawnbu · <a href="https://github.com/Dawnbu">GitHub ↗</a></span>
+    <a href="#home">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

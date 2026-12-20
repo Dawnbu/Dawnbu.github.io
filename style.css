@@ -28,9 +28,9 @@ body {
 .wrap { width: min(1120px, 84%); margin: auto; }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:hover, summary:hover { color: var(--accent); }
+a:hover { color: var(--accent); }
 header { position: sticky; top: 0; z-index: 1; background: var(--paper); box-shadow: 0 1px 0 #13223b0d; }
-.topbar, .brand, nav, .actions, .actions a, h2, h3, footer {
+.topbar, .brand, nav, .actions, .actions a, section h2, .card h3, footer {
   display: flex;
   align-items: center;
 }
@@ -94,11 +94,11 @@ button svg, .actions svg {
 .dark .hero { background: #172f56; color: #fff; }
 .dark .hero::before { filter: brightness(.5) saturate(.85) hue-rotate(20deg); }
 .dark .actions a:first-child { background: #b9e7ff; color: #132641; }
-h1 {
+.hero h1 {
   font: 700 clamp(46px, 5.1vw, 80px)/1.15 "Segoe UI", Arial, sans-serif;
   letter-spacing: -.045em;
 }
-h1 span { display: inline-block; font-size: .79em; vertical-align: 6%; letter-spacing: 0; }
+.hero h1 span { display: inline-block; font-size: .79em; vertical-align: 6%; letter-spacing: 0; }
 .hero p { margin: 19px 0 30px; font-size: clamp(17px, 1.28vw, 21px); line-height: 1.85; font-weight: 500; }
 .actions { gap: 14px; }
 .actions a {
@@ -115,42 +115,67 @@ h1 span { display: inline-block; font-size: .79em; vertical-align: 6%; letter-sp
 .actions a:hover { transform: translateY(-3px); }
 .actions a + a { background: #ffffffbf; color: #132641; gap: 8px; }
 .actions svg { width: 18px; height: 18px; }
-.actions .github { width: 20px; height: 20px; fill: currentColor; stroke: none; }
-.actions svg:last-child:not(:first-child) { width: 15px; }
 
 section { padding: 54px 0 8px; }
 h2 { gap: 12px; font-size: 28px; line-height: 1.35; margin-bottom: 24px; }
 h2 svg { width: 32px; height: 30px; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-article { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
-article:hover, article:focus-within { border-color: var(--accent); }
-article:hover h3, details a { color: var(--accent); }
-article a::after { content: ""; position: absolute; inset: 0; }
-article img { display: block; width: 100%; height: auto; }
-.caption { padding: 18px 24px 23px; }
-h3 { font-size: 23px; margin-bottom: 6px; }
-h3 a { flex: 1; }
-h3 span { float: right; font-weight: 400; }
-ul { list-style: none; display: flex; gap: 7px; padding: 0; margin: 18px 0 0; flex-wrap: wrap; }
-li { color: var(--muted); background: var(--tint); font-size: 13px; padding: 2px 9px; border-radius: 6px; font-weight: 500; }
-section p, footer { color: var(--muted); }
-details { border-top: 1px solid var(--line); }
-details:last-child { border-bottom: 1px solid var(--line); }
-summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 19px 0;
-  font-weight: 600;
-  font-size: 18px;
+.card {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: border-color .18s;
 }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-size: 24px; line-height: 1; margin-left: 16px; }
-details[open] summary::after { content: "−"; }
-details p, #about p { max-width: 48em; margin-bottom: 12px; }
-details[open] { padding-bottom: 12px; }
+.card:hover { border-color: var(--accent); }
+.card img { display: block; width: 100%; height: auto; }
+.caption { padding: 18px 24px 23px; }
+.card h3 { font-size: 23px; margin-bottom: 6px; justify-content: space-between; }
+.card h3 span { font-weight: 400; }
+section p, footer, time, .byline, .back, .subtitle { color: var(--muted); }
+.post-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.post-link:last-child { border-bottom: 1px solid var(--line); }
+.post-link strong { font-size: 18px; }
+.kind {
+  display: inline-block;
+  background: var(--tint);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+time { font-variant-numeric: tabular-nums; font-size: 15px; }
+#about p { max-width: 46em; margin-bottom: 14px; }
+#about a, .prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reading { max-width: 760px; padding: 48px 0 72px; }
+.reading h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.35;
+  margin: 24px 0 12px;
+  text-wrap: balance;
+}
+.subtitle { font-size: 20px; }
+.cover { display: block; width: 100%; height: auto; border-radius: 16px; margin-top: 26px; }
+.byline { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+.prose { margin: 32px 0; font-size: 18px; line-height: 1.95; overflow-wrap: anywhere; }
+.prose p { margin: 1em 0; }
+.prose h2 { font-size: 1.4em; margin: 1.6em 0 .5em; line-height: 1.4; }
+.prose blockquote { background: var(--tint); margin: 22px 0; padding: 16px 24px; border-left: 3px solid var(--accent); }
+.prose blockquote p { margin: 0; }
+.prose pre { overflow: auto; padding: 16px; background: var(--tint); }
+.prose img { max-width: 100%; }
+.repo { display: inline-block; color: var(--paper); background: var(--ink); border-radius: 10px; padding: 12px 20px; font-weight: 600; }
+.repo:hover { background: var(--accent); color: var(--paper); }
 #about { padding-bottom: 54px; }
 footer { padding: 22px 0; justify-content: space-between; border-top: 1px solid var(--line); font-size: 14px; }
 
@@ -177,7 +202,7 @@ footer { padding: 22px 0; justify-content: space-between; border-top: 1px solid 
     background-size: auto var(--scene);
     mask-image: linear-gradient(to top, #000 calc(var(--scene) - 80px), transparent var(--scene));
   }
-  h1 { font-size: clamp(32px, 9.5vw, 52px); }
+  .hero h1 { font-size: clamp(32px, 9.5vw, 52px); }
   .hero p { font-size: clamp(13px, 3.65vw, 17px); margin: 14px 0 21px; }
   .actions a { height: 43px; padding: 0 17px; font-size: 15px; }
   section { padding-top: 36px; }
@@ -186,7 +211,12 @@ footer { padding: 22px 0; justify-content: space-between; border-top: 1px solid 
   h2 { font-size: 23px; margin-bottom: 18px; gap: 9px; }
   h2 svg { width: 27px; }
   section p { font-size: 15px; }
-  summary { font-size: 16px; }
+  .post-link { grid-template-columns: auto 1fr auto; gap: 10px; padding: 17px 0; }
+  .post-link strong { grid-area: 2 / 1 / 3 / 4; font-size: 16px; }
+  .reading { padding: 26px 0 40px; }
+  .subtitle, .prose { font-size: 16px; }
+  .prose blockquote { padding: 12px 15px; }
+  .repo { font-size: 15px; padding: 10px 15px; }
 }
 @media (max-width: 530px) {
   nav a:first-child { display: none; }

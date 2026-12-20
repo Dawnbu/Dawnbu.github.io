@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="reading wrap">
+  {% if page.section == 'projects' %}
+  <a class="back" href="/#projects">← 所有作品</a>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="subtitle">{{ page.subtitle }}</p>
+  <img class="cover" src="{{ page.image }}" alt="" width="1200" height="400">
+  {% else %}
+  <a class="back" href="/#notes">← 所有文章</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="byline">
+    <span class="kind">{{ page.kind | escape }}</span>
+    Dawnbu · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+  </div>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  {% if page.repo %}
+  <a class="repo" href="{{ page.repo }}" target="_blank" rel="noopener">在 GitHub 查看 {{ page.title }} 仓库 ↗</a>
+  {% endif %}
+</article>
